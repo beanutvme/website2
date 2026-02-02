@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Versatile Minds Entertainment | Baton Rouge Record Label</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600;700&family=Playfair+Display:wght@700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --off-white: #e8e6e3;
+            --red: #dc2626;
+            --red-glow: rgba(220, 38, 38, 0.4);
+            --dark-overlay: rgba(10, 10, 10, 0.85);
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            background: var(--black);
+            color: var(--off-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(220, 38, 38, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.03) 0%, transparent 50%);
+            animation: bgShift 20s ease-in-out infinite;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(5%, 5%) rotate(2deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(220, 38, 38, 0.2);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-svg {
+            height: 50px;
+            width: auto;
+            display: block;
+            filter: brightness(1.2) drop-shadow(0 0 10px rgba(220, 38, 38, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover .logo-svg {
+            filter: brightness(1.4) drop-shadow(0 0 20px rgba(220, 38, 38, 0.6));
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: var(--off-white);
+        }
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover .logo-svg {
+            filter: brightness(1.5) drop-shadow(0 0 10px var(--red-glow));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-weight: 300;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.9;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero .tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-style: italic;
+            color: var(--red);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero .location {
+            font-weight: 300;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--red);
+            color: var(--off-white);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: 2px solid var(--red);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--off-white);
+            transition: all 0.5s ease;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+        }
+
+        .cta-button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .cta-button:hover {
+            color: var(--black);
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section Styles */
+        section {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            letter-spacing: 3px;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--red);
+            margin: 1rem auto;
+        }
+
+        /* Artists Grid */
+        .artists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .artist-card {
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            padding: 2rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .artist-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .artist-card:hover::before {
+            left: 100%;
+        }
+
+        .artist-card:hover {
+            border-color: var(--red);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--red-glow);
+        }
+
+        .artist-name {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            color: var(--red);
+        }
+
+        .artist-role {
+            font-weight: 300;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        .artist-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(232, 230, 227, 0.1);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.5rem;
+            color: var(--red);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        .modal-content {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .close-modal {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2.5rem;
+            color: var(--off-white);
+            cursor: pointer;
+            z-index: 2001;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--red);
+            background: var(--black);
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: var(--red);
+            transform: rotate(90deg);
+        }
+
+        /* Profile Page */
+        .profile-header {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.2) 0%, rgba(10, 10, 10, 0.8) 100%);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            padding: 3rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .profile-top {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-avatar {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, var(--red), #7c2d12);
+            border: 3px solid var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            flex-shrink: 0;
+            box-shadow: 0 10px 40px rgba(220, 38, 38, 0.3);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .profile-handle {
+            color: var(--red);
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .profile-bio {
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--red);
+            color: var(--off-white);
+            border: none;
+            cursor: pointer;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn.secondary {
+            background: transparent;
+            border: 2px solid var(--red);
+        }
+
+        .action-btn:hover {
+            background: var(--off-white);
+            color: var(--black);
+            transform: translateY(-2px);
+        }
+
+        /* Profile Grid Layout */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .profile-section {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            padding: 2rem;
+        }
+
+        .profile-section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            color: var(--red);
+            border-bottom: 2px solid rgba(220, 38, 38, 0.3);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Music Player */
+        .music-player {
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            padding: 1.5rem;
+        }
+
+        .track-list {
+            list-style: none;
+        }
+
+        .track-item {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(232, 230, 227, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .track-item:hover {
+            background: rgba(220, 38, 38, 0.1);
+            padding-left: 1.5rem;
+        }
+
+        .track-item.playing {
+            background: rgba(220, 38, 38, 0.2);
+            border-left: 3px solid var(--red);
+        }
+
+        .track-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .track-number {
+            font-family: 'Space Mono', monospace;
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .track-details h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .track-details p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .play-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--red);
+            border: none;
+            color: var(--off-white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--red-glow);
+        }
+
+        .player-controls {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(232, 230, 227, 0.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(232, 230, 227, 0.2);
+            border-radius: 3px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--red);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* Monetization Section */
+        .merch-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .merch-item {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(232, 230, 227, 0.1);
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .merch-item:hover {
+            border-color: var(--red);
+            transform: scale(1.02);
+        }
+
+        .merch-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(124, 45, 18, 0.2));
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .merch-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .merch-price {
+            color: var(--red);
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.5rem;
+        }
+
+        /* Support Section */
+        .support-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .support-btn {
+            padding: 1rem;
+            background: rgba(220, 38, 38, 0.1);
+            border: 2px solid var(--red);
+            color: var(--off-white);
+            cursor: pointer;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .support-btn:hover {
+            background: var(--red);
+            transform: translateX(5px);
+        }
+
+        /* Customization Panel */
+        .customize-panel {
+            background: rgba(10, 10, 10, 0.95);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .color-picker-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .color-option {
+            text-align: center;
+        }
+
+        .color-option label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        .color-option input[type="color"] {
+            width: 100%;
+            height: 50px;
+            border: 2px solid rgba(232, 230, 227, 0.2);
+            cursor: pointer;
+            background: transparent;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-box {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-box-value {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            color: var(--red);
+            line-height: 1;
+        }
+
+        .stat-box-label {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 10, 0.95);
+            border-top: 1px solid rgba(220, 38, 38, 0.2);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            font-weight: 300;
+            opacity: 0.7;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--off-white);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--red);
+            transform: scale(1.2);
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            opacity: 0.5;
+            font-weight: 300;
+        }
+
+        /* Login Modal */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-modal.active {
+            display: flex;
+        }
+
+        .login-container {
+            background: rgba(20, 20, 20, 0.95);
+            border: 2px solid var(--red);
+            padding: 3rem;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h2 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            color: var(--red);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            font-weight: 300;
+            opacity: 0.8;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .form-group input {
+            padding: 1rem;
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(232, 230, 227, 0.2);
+            color: var(--off-white);
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--red);
+            box-shadow: 0 0 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .login-btn {
+            padding: 1rem;
+            background: var(--red);
+            color: var(--off-white);
+            border: none;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .login-btn:hover {
+            background: var(--off-white);
+            color: var(--black);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(220, 38, 38, 0.4);
+        }
+
+        .login-divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            opacity: 0.5;
+            position: relative;
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: rgba(232, 230, 227, 0.2);
+        }
+
+        .login-divider::before {
+            left: 0;
+        }
+
+        .login-divider::after {
+            right: 0;
+        }
+
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .social-login-btn {
+            padding: 1rem;
+            background: transparent;
+            border: 2px solid rgba(232, 230, 227, 0.2);
+            color: var(--off-white);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .social-login-btn:hover {
+            border-color: var(--red);
+            background: rgba(220, 38, 38, 0.1);
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .login-footer a {
+            color: var(--red);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .close-login {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--red);
+            background: transparent;
+            color: var(--off-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-login:hover {
+            background: var(--red);
+            transform: rotate(90deg);
+        }
+
+        /* Verified Badge */
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.9rem;
+            color: #1da1f2;
+            margin-left: 0.5rem;
+        }
+
+        .verified-icon {
+            width: 18px;
+            height: 18px;
+            background: #1da1f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Social Links in Profile */
+        .profile-social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-social-link {
+            padding: 0.5rem 1rem;
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid var(--red);
+            color: var(--off-white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .profile-social-link:hover {
+            background: var(--red);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-top {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .merch-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .artists-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .color-picker-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="VME_logo_trn.svg" alt="VME" class="logo-svg" onerror="this.style.display='none'">
+                <span class="logo-text">VERSATILE MINDS</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#artists">ARTISTS</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+                <li><a href="#" onclick="openLogin()" style="color: var(--red);">LOGIN</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>VERSATILE MINDS<br>ENTERTAINMENT</h1>
+            <p class="tagline">Where Art Meets Innovation</p>
+            <p class="location">BATON ROUGE, LOUISIANA</p>
+            <a href="#artists" class="cta-button">
+                <span>EXPLORE ARTISTS</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Artists Section -->
+    <section id="artists">
+        <h2 class="section-title">OUR ROSTER</h2>
+        
+        <div class="artists-grid">
+            <div class="artist-card" data-artist="lil-daddy">
+                <div class="artist-name">LIL DADDY</div>
+                <div class="artist-role">Hip-Hop Artist</div>
+                <p>Bringing raw energy and authentic street narratives from the heart of Baton Rouge.</p>
+                <div class="artist-stats">
+                    <div class="stat">
+                        <div class="stat-value">15K</div>
+                        <div class="stat-label">Streams</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Tracks</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">2.4K</div>
+                        <div class="stat-label">Fans</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="artist-card" data-artist="sdot">
+                <div class="artist-name">S.DOT</div>
+                <div class="artist-role">Rapper / Producer</div>
+                <p>Versatile wordsmith with production skills that push boundaries and redefine sounds.</p>
+                <div class="artist-stats">
+                    <div class="stat">
+                        <div class="stat-value">22K</div>
+                        <div class="stat-label">Streams</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Tracks</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">3.1K</div>
+                        <div class="stat-label">Fans</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="artist-card" data-artist="atf">
+                <div class="artist-name">ATF</div>
+                <div class="artist-role">Recording Artist</div>
+                <p>Aggressive flows with introspective lyrics, creating a unique sonic signature.</p>
+                <div class="artist-stats">
+                    <div class="stat">
+                        <div class="stat-value">18K</div>
+                        <div class="stat-label">Streams</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">10</div>
+                        <div class="stat-label">Tracks</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Fans</div>
+                        <div class="stat-value">2.8K</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="artist-card" data-artist="stoka-p">
+                <div class="artist-name">STOKA P.</div>
+                <div class="artist-role">Hip-Hop Artist</div>
+                <p>Melodic innovator blending trap sensibilities with experimental production.</p>
+                <div class="artist-stats">
+                    <div class="stat">
+                        <div class="stat-value">20K</div>
+                        <div class="stat-label">Streams</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">11</div>
+                        <div class="stat-label">Tracks</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">2.9K</div>
+                        <div class="stat-label">Fans</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="artist-card" data-artist="nox">
+                <div class="artist-name">NOX</div>
+                <div class="artist-role">AI-Generated Artist</div>
+                <p>The future of music creation, exploring uncharted sonic territories through AI innovation.</p>
+                <div class="artist-stats">
+                    <div class="stat">
+                        <div class="stat-value">35K</div>
+                        <div class="stat-label">Streams</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">15</div>
+                        <div class="stat-label">Tracks</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">4.2K</div>
+                        <div class="stat-label">Fans</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="artist-card" data-artist="beanut">
+                <div class="artist-name">BEANUT</div>
+                <div class="artist-role">Executive / Director</div>
+                <p>Visionary leader orchestrating the creative direction and business strategy of VME.</p>
+                <div class="artist-stats">
+                    <div class="stat">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Years</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">25+</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">100K+</div>
+                        <div class="stat-label">Total Streams</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">ABOUT VME</h2>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <p style="font-size: 1.2rem; line-height: 2; font-weight: 300; margin-bottom: 2rem;">
+                Versatile Minds Entertainment is more than a record label—it's a creative collective pushing the boundaries 
+                of hip-hop and urban culture in Baton Rouge. Founded on the principles of artistic freedom, innovation, 
+                and authentic storytelling, VME is building a new legacy in Louisiana's music scene.
+            </p>
+            <p style="font-size: 1.1rem; line-height: 1.8; font-weight: 300; opacity: 0.8;">
+                Under the visionary leadership of Beanut, we're nurturing raw talent, embracing cutting-edge technology 
+                including AI-generated artists, and creating a platform where versatile minds can thrive and connect 
+                with audiences worldwide.
+            </p>
+        </div>
+    </section>
+
+    <!-- Artist Profile Modal -->
+    <div class="modal" id="artistModal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-content" id="modalContent">
+            <!-- Profile content will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-container">
+            <button class="close-login" onclick="closeLogin()">&times;</button>
+            <div class="login-header">
+                <h2>ARTIST LOGIN</h2>
+                <p>Access your artist profile and dashboard</p>
+            </div>
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Username or Email</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="login-btn">LOGIN</button>
+            </form>
+            <div class="login-divider">OR</div>
+            <div class="social-login">
+                <button class="social-login-btn" onclick="socialLogin('instagram')">
+                    <span>📷</span>
+                    <span>Continue with Instagram</span>
+                </button>
+                <button class="social-login-btn" onclick="socialLogin('google')">
+                    <span>🔐</span>
+                    <span>Continue with Google</span>
+                </button>
+            </div>
+            <div class="login-footer">
+                <p>Don't have an account? <a href="#" onclick="showSignup()">Sign up</a></p>
+                <p><a href="#" onclick="showForgotPassword()">Forgot password?</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-logo">VERSATILE MINDS ENTERTAINMENT</div>
+            <p class="footer-tagline">Baton Rouge, Louisiana | Where Art Meets Innovation</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/versatilemindsent/" target="_blank" title="Instagram">📷</a>
+                <a href="https://www.instagram.com/versatilemindsent/" target="_blank" title="Instagram Stories">📱</a>
+                <a href="https://www.youtube.com/@versatilemindsent" target="_blank" title="YouTube">▶️</a>
+                <a href="https://open.spotify.com/artist/5XEn3TNxYLn7uFrqbMGAaB" target="_blank" title="Spotify">🎵</a>
+                <a href="#" title="SoundCloud">☁️</a>
+            </div>
+            <p class="copyright">&copy; 2026 Versatile Minds Entertainment. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Artist Data
+        const artistsData = {
+            'lil-daddy': {
+                name: 'LIL DADDY',
+                handle: '@lildaddyakamrversatile',
+                avatar: 'LD',
+                role: 'Hip-Hop Artist',
+                verified: true,
+                bio: 'Born and raised in Baton Rouge, Lil Daddy brings authentic street narratives with raw energy. Known for his aggressive delivery and unflinching honesty, he represents the real voice of the streets.',
+                accentColor: '#dc2626',
+                socialLinks: [
+                    { platform: 'Instagram', url: 'https://www.instagram.com/lildaddyakamrversatile/', icon: '📷' },
+                    { platform: 'YouTube', url: 'https://www.youtube.com/@versatilemindsent', icon: '▶️' },
+                    { platform: 'Spotify', url: 'https://open.spotify.com/artist/5XEn3TNxYLn7uFrqbMGAaB', icon: '🎵' }
+                ],
+                tracks: [
+                    { number: '01', title: 'Street Code', album: 'Red Alert', duration: '3:45', plays: '15.2K' },
+                    { number: '02', title: 'No Cap', album: 'Red Alert', duration: '2:58', plays: '12.8K' },
+                    { number: '03', title: 'Struggle & Shine', album: 'Red Alert', duration: '4:12', plays: '18.5K' },
+                    { number: '04', title: 'City Lights', album: 'Singles', duration: '3:22', plays: '10.1K' },
+                    { number: '05', title: 'Family First', album: 'Singles', duration: '3:56', plays: '14.3K' }
+                ],
+                merch: [
+                    { name: 'Red Alert Tee', price: '$35', icon: '👕' },
+                    { name: 'Street Code Hoodie', price: '$65', icon: '🧥' },
+                    { name: 'Signed Poster', price: '$25', icon: '🖼️' },
+                    { name: 'Limited Vinyl', price: '$45', icon: '💿' }
+                ],
+                stats: {
+                    monthlyListeners: '12.5K',
+                    totalStreams: '156K',
+                    followers: '2.4K',
+                    countries: '23'
+                }
+            },
+            'sdot': {
+                name: 'S.DOT',
+                handle: '@shaun.allen.vme',
+                avatar: 'SD',
+                role: 'Rapper / Producer',
+                verified: true,
+                bio: 'S.Dot is the complete package—a lyricist who crafts his own beats and produces for others. His versatility allows him to seamlessly switch between hard-hitting rap and melodic flows.',
+                accentColor: '#dc2626',
+                socialLinks: [
+                    { platform: 'Instagram', url: 'https://www.instagram.com/shaun.allen.vme/', icon: '📷' },
+                    { platform: 'YouTube', url: 'https://www.youtube.com/@versatilemindsent', icon: '▶️' },
+                    { platform: 'Spotify', url: 'https://open.spotify.com/artist/0k5pgSCJJTeYgVHdzXnCd6', icon: '🎵' }
+                ],
+                tracks: [
+                    { number: '01', title: 'Producer Mode', album: 'Dual Threat', duration: '3:32', plays: '22.4K' },
+                    { number: '02', title: 'Wordsmith', album: 'Dual Threat', duration: '4:05', plays: '19.7K' },
+                    { number: '03', title: 'Beat Science', album: 'Dual Threat', duration: '2:48', plays: '16.2K' },
+                    { number: '04', title: 'Versatile', album: 'Singles', duration: '3:41', plays: '21.8K' },
+                    { number: '05', title: 'Studio Session', album: 'Singles', duration: '4:28', plays: '18.3K' }
+                ],
+                merch: [
+                    { name: 'Dual Threat Tee', price: '$35', icon: '👕' },
+                    { name: 'Studio Cap', price: '$28', icon: '🧢' },
+                    { name: 'Beats & Bars Bundle', price: '$75', icon: '📦' },
+                    { name: 'Autographed Album', price: '$40', icon: '💿' }
+                ],
+                stats: {
+                    monthlyListeners: '18.2K',
+                    totalStreams: '234K',
+                    followers: '3.1K',
+                    countries: '31'
+                }
+            },
+            'atf': {
+                name: 'ATF',
+                handle: '@atf_vme',
+                avatar: 'AF',
+                role: 'Recording Artist',
+                verified: true,
+                bio: 'ATF delivers aggressive flows paired with introspective, thought-provoking lyrics. His music explores the duality of street life and personal growth, creating a unique sonic experience.',
+                accentColor: '#dc2626',
+                socialLinks: [
+                    { platform: 'Instagram', url: 'https://www.instagram.com/versatilemindsent/', icon: '📷' },
+                    { platform: 'YouTube', url: 'https://www.youtube.com/@versatilemindsent', icon: '▶️' },
+                    { platform: 'Spotify', url: 'https://open.spotify.com/track/0UmTtXTRqCdkbfmEnbyYGs', icon: '🎵' }
+                ],
+                tracks: [
+                    { number: '01', title: 'Fire & Ice', album: 'Duality', duration: '3:18', plays: '18.6K' },
+                    { number: '02', title: 'Reflection', album: 'Duality', duration: '4:22', plays: '15.4K' },
+                    { number: '03', title: 'War Path', album: 'Duality', duration: '2:55', plays: '20.1K' },
+                    { number: '04', title: 'Inner Peace', album: 'Singles', duration: '3:47', plays: '12.9K' },
+                    { number: '05', title: 'No Turning Back', album: 'Singles', duration: '3:33', plays: '17.2K' }
+                ],
+                merch: [
+                    { name: 'Duality Hoodie', price: '$60', icon: '🧥' },
+                    { name: 'Fire & Ice Tee', price: '$32', icon: '👕' },
+                    { name: 'Signed Vinyl', price: '$48', icon: '💿' },
+                    { name: 'ATF Snapback', price: '$30', icon: '🧢' }
+                ],
+                stats: {
+                    monthlyListeners: '14.8K',
+                    totalStreams: '189K',
+                    followers: '2.8K',
+                    countries: '27'
+                }
+            },
+            'stoka-p': {
+                name: 'STOKA P.',
+                handle: '@stoka_p',
+                avatar: 'SP',
+                role: 'Hip-Hop Artist',
+                verified: true,
+                bio: 'Stoka P. is a melodic innovator who blends trap sensibilities with experimental production. His music pushes boundaries while maintaining commercial appeal.',
+                accentColor: '#dc2626',
+                socialLinks: [
+                    { platform: 'Instagram', url: 'https://www.instagram.com/stoka_p/', icon: '📷' },
+                    { platform: 'YouTube', url: 'https://www.youtube.com/@versatilemindsent', icon: '▶️' },
+                    { platform: 'Spotify', url: 'https://open.spotify.com/artist/5XEn3TNxYLn7uFrqbMGAaB', icon: '🎵' }
+                ],
+                tracks: [
+                    { number: '01', title: 'Melodic Trap', album: 'Innovation', duration: '3:25', plays: '20.3K' },
+                    { number: '02', title: 'Experimental', album: 'Innovation', duration: '4:11', plays: '17.8K' },
+                    { number: '03', title: 'Vibe Check', album: 'Innovation', duration: '3:02', plays: '22.5K' },
+                    { number: '04', title: 'Frequency', album: 'Singles', duration: '3:38', plays: '19.1K' },
+                    { number: '05', title: 'New Wave', album: 'Singles', duration: '4:05', plays: '16.7K' }
+                ],
+                merch: [
+                    { name: 'Innovation Tee', price: '$35', icon: '👕' },
+                    { name: 'Wave Rider Hoodie', price: '$62', icon: '🧥' },
+                    { name: 'Limited Cassette', price: '$22', icon: '📼' },
+                    { name: 'Poster Set', price: '$28', icon: '🖼️' }
+                ],
+                stats: {
+                    monthlyListeners: '16.3K',
+                    totalStreams: '207K',
+                    followers: '2.9K',
+                    countries: '29'
+                }
+            },
+            'nox': {
+                name: 'NOX',
+                handle: '@nox_ai',
+                avatar: 'NX',
+                role: 'AI-Generated Artist',
+                verified: true,
+                bio: 'NOX represents the future of music creation. As VME\'s AI-generated artist, NOX explores uncharted sonic territories, blending human creativity with artificial intelligence to create truly unique soundscapes.',
+                accentColor: '#7c2d12',
+                socialLinks: [
+                    { platform: 'Instagram', url: 'https://www.instagram.com/versatilemindsent/', icon: '📷' },
+                    { platform: 'YouTube', url: 'https://www.youtube.com/@versatilemindsent', icon: '▶️' },
+                    { platform: 'Spotify', url: 'https://open.spotify.com/artist/5XEn3TNxYLn7uFrqbMGAaB', icon: '🎵' }
+                ],
+                tracks: [
+                    { number: '01', title: 'Digital Dreams', album: 'Synthetic Soul', duration: '3:52', plays: '35.2K' },
+                    { number: '02', title: 'Algorithm', album: 'Synthetic Soul', duration: '4:18', plays: '31.7K' },
+                    { number: '03', title: 'Neural Network', album: 'Synthetic Soul', duration: '3:29', plays: '28.4K' },
+                    { number: '04', title: 'Binary Beats', album: 'Singles', duration: '3:45', plays: '33.8K' },
+                    { number: '05', title: 'Future Sound', album: 'Singles', duration: '4:33', plays: '29.6K' }
+                ],
+                merch: [
+                    { name: 'AI Era Tee', price: '$38', icon: '👕' },
+                    { name: 'Digital Hoodie', price: '$68', icon: '🧥' },
+                    { name: 'NFT Collection', price: '$150', icon: '🖼️' },
+                    { name: 'Virtual Meet & Greet', price: '$25', icon: '💻' }
+                ],
+                stats: {
+                    monthlyListeners: '28.7K',
+                    totalStreams: '412K',
+                    followers: '4.2K',
+                    countries: '48'
+                }
+            },
+            'beanut': {
+                name: 'BEANUT',
+                handle: '@beanut_vme',
+                avatar: 'BN',
+                role: 'Executive / Director / Manager',
+                verified: true,
+                bio: 'As the visionary founder and creative director of Versatile Minds Entertainment, Beanut orchestrates the label\'s strategic direction, artist development, and business operations. His leadership has established VME as a rising force in the Baton Rouge music scene.',
+                accentColor: '#991b1b',
+                socialLinks: [
+                    { platform: 'Instagram', url: 'https://www.instagram.com/versatilemindsent/', icon: '📷' },
+                    { platform: 'YouTube', url: 'https://www.youtube.com/@versatilemindsent', icon: '▶️' },
+                    { platform: 'Spotify', url: 'https://open.spotify.com/artist/5XEn3TNxYLn7uFrqbMGAaB', icon: '🎵' }
+                ],
+                tracks: [
+                    { number: '01', title: 'Vision', album: 'Broderek Cur', duration: '4:05', plays: '8.2K' },
+                    { number: '02', title: 'Legacy Building', album: 'Broderek Cur', duration: '3:48', plays: '7.5K' },
+                    { number: '03', title: 'Executive Moves', album: 'Singles', duration: '3:22', plays: '6.8K' }
+                ],
+                merch: [
+                    { name: 'VME Executive Tee', price: '$40', icon: '👕' },
+                    { name: 'Limited Edition Book', price: '$55', icon: '📚' },
+                    { name: 'Blueprint Poster', price: '$30', icon: '🖼️' },
+                    { name: 'Mentor Sessions', price: '$200', icon: '🎓' }
+                ],
+                stats: {
+                    monthlyListeners: '5.2K',
+                    totalStreams: '98K',
+                    followers: '1.8K',
+                    countries: '19'
+                }
+            }
+        };
+
+        // Open Artist Profile
+        document.querySelectorAll('.artist-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const artistId = this.dataset.artist;
+                openArtistProfile(artistId);
+            });
+        });
+
+        function openArtistProfile(artistId) {
+            const artist = artistsData[artistId];
+            if (!artist) return;
+
+            const modalContent = document.getElementById('modalContent');
+            
+            modalContent.innerHTML = `
+                <!-- Customization Panel -->
+                <div class="customize-panel">
+                    <div class="profile-section-title">🎨 CUSTOMIZE PROFILE</div>
+                    <div class="color-picker-group">
+                        <div class="color-option">
+                            <label>Accent Color</label>
+                            <input type="color" value="${artist.accentColor}" onchange="updateAccentColor(this.value)">
+                        </div>
+                        <div class="color-option">
+                            <label>Background</label>
+                            <input type="color" value="#0a0a0a" onchange="updateBgColor(this.value)">
+                        </div>
+                        <div class="color-option">
+                            <label>Text Color</label>
+                            <input type="color" value="#e8e6e3" onchange="updateTextColor(this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-top">
+                        <div class="profile-avatar">${artist.avatar}</div>
+                        <div class="profile-info">
+                            <h1 class="profile-name">
+                                ${artist.name}
+                                ${artist.verified ? '<span class="verified-badge"><span class="verified-icon">✓</span></span>' : ''}
+                            </h1>
+                            <p class="profile-handle">${artist.handle}</p>
+                            <p class="profile-bio">${artist.bio}</p>
+                            <div class="profile-social-links">
+                                ${artist.socialLinks.map(link => `
+                                    <a href="${link.url}" target="_blank" class="profile-social-link">
+                                        <span>${link.icon}</span>
+                                        <span>${link.platform}</span>
+                                    </a>
+                                `).join('')}
+                            </div>
+                            <div class="profile-actions">
+                                <button class="action-btn">▶ PLAY ALL</button>
+                                <button class="action-btn secondary">+ FOLLOW</button>
+                                <button class="action-btn secondary">💬 MESSAGE</button>
+                                <button class="action-btn secondary">🔗 SHARE</button>
+                                <button class="action-btn secondary" onclick="closeModal(); openLogin();">🔐 ARTIST LOGIN</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Grid -->
+                <div class="profile-grid">
+                    <div>
+                        <!-- Music Player -->
+                        <div class="profile-section">
+                            <div class="profile-section-title">🎵 LATEST TRACKS</div>
+                            <div class="music-player">
+                                <ul class="track-list">
+                                    ${artist.tracks.map((track, index) => `
+                                        <li class="track-item" onclick="playTrack(${index})">
+                                            <div class="track-info">
+                                                <span class="track-number">${track.number}</span>
+                                                <div class="track-details">
+                                                    <h4>${track.title}</h4>
+                                                    <p>${track.album} • ${track.duration}</p>
+                                                </div>
+                                            </div>
+                                            <button class="play-btn">▶</button>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                                <div class="player-controls">
+                                    <div class="progress-bar" onclick="seekTrack(event)">
+                                        <div class="progress-fill" id="progressFill"></div>
+                                    </div>
+                                    <div class="time-display">
+                                        <span id="currentTime">0:00</span>
+                                        <span id="totalTime">0:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stats Section -->
+                        <div class="profile-section" style="margin-top: 2rem;">
+                            <div class="profile-section-title">📊 STATISTICS</div>
+                            <div class="stats-grid">
+                                <div class="stat-box">
+                                    <div class="stat-box-value">${artist.stats.monthlyListeners}</div>
+                                    <div class="stat-box-label">Monthly Listeners</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-box-value">${artist.stats.totalStreams}</div>
+                                    <div class="stat-box-label">Total Streams</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-box-value">${artist.stats.followers}</div>
+                                    <div class="stat-box-label">Followers</div>
+                                </div>
+                                <div class="stat-box">
+                                    <div class="stat-box-value">${artist.stats.countries}</div>
+                                    <div class="stat-box-label">Countries</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <!-- Merch Section -->
+                        <div class="profile-section">
+                            <div class="profile-section-title">🛍️ MERCHANDISE</div>
+                            <div class="merch-grid">
+                                ${artist.merch.map(item => `
+                                    <div class="merch-item">
+                                        <div class="merch-image">${item.icon}</div>
+                                        <div class="merch-name">${item.name}</div>
+                                        <div class="merch-price">${item.price}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Support Section -->
+                        <div class="profile-section" style="margin-top: 2rem;">
+                            <div class="profile-section-title">💰 SUPPORT ${artist.name}</div>
+                            <div class="support-options">
+                                <button class="support-btn">
+                                    <span>☕ Buy Me a Coffee</span>
+                                    <span>$5</span>
+                                </button>
+                                <button class="support-btn">
+                                    <span>🎁 Send a Tip</span>
+                                    <span>Custom</span>
+                                </button>
+                                <button class="support-btn">
+                                    <span>⭐ Become a Patron</span>
+                                    <span>$10/mo</span>
+                                </button>
+                                <button class="support-btn">
+                                    <span>💎 VIP Access</span>
+                                    <span>$25/mo</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('artistModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('artistModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Login Functions
+        function openLogin() {
+            document.getElementById('loginModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Demo login - in production, this would connect to your backend
+            if (username && password) {
+                alert('Login successful! Welcome to VME Dashboard.');
+                closeLogin();
+                // Here you would redirect to the artist dashboard
+            }
+        }
+
+        function socialLogin(platform) {
+            alert(`Connecting with ${platform}... This would integrate with ${platform} OAuth in production.`);
+        }
+
+        function showSignup() {
+            alert('Sign up form would open here. Contact VME management for artist accounts.');
+        }
+
+        function showForgotPassword() {
+            alert('Password reset link would be sent to your email.');
+        }
+
+        // Music Player Functions
+        let currentTrack = null;
+        let isPlaying = false;
+        let progressInterval = null;
+
+        function playTrack(index) {
+            const trackItems = document.querySelectorAll('.track-item');
+            const clickedTrack = trackItems[index];
+            
+            // Reset all tracks
+            trackItems.forEach(item => {
+                item.classList.remove('playing');
+                item.querySelector('.play-btn').textContent = '▶';
+            });
+
+            if (currentTrack === index && isPlaying) {
+                // Pause
+                isPlaying = false;
+                clearInterval(progressInterval);
+                clickedTrack.querySelector('.play-btn').textContent = '▶';
+            } else {
+                // Play
+                currentTrack = index;
+                isPlaying = true;
+                clickedTrack.classList.add('playing');
+                clickedTrack.querySelector('.play-btn').textContent = '⏸';
+                
+                // Simulate playback
+                let progress = 0;
+                const progressFill = document.getElementById('progressFill');
+                const currentTime = document.getElementById('currentTime');
+                const duration = 180; // 3 minutes in seconds
+                
+                clearInterval(progressInterval);
+                progressInterval = setInterval(() => {
+                    progress += 1;
+                    const percentage = (progress / duration) * 100;
+                    progressFill.style.width = percentage + '%';
+                    
+                    const minutes = Math.floor(progress / 60);
+                    const seconds = progress % 60;
+                    currentTime.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                    
+                    if (progress >= duration) {
+                        clearInterval(progressInterval);
+                        isPlaying = false;
+                        clickedTrack.classList.remove('playing');
+                        clickedTrack.querySelector('.play-btn').textContent = '▶';
+                    }
+                }, 1000);
+                
+                document.getElementById('totalTime').textContent = '3:00';
+            }
+        }
+
+        function seekTrack(event) {
+            const progressBar = event.currentTarget;
+            const clickX = event.offsetX;
+            const width = progressBar.offsetWidth;
+            const percentage = (clickX / width) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+        }
+
+        // Customization Functions
+        function updateAccentColor(color) {
+            document.documentElement.style.setProperty('--red', color);
+        }
+
+        function updateBgColor(color) {
+            document.documentElement.style.setProperty('--black', color);
+        }
+
+        function updateTextColor(color) {
+            document.documentElement.style.setProperty('--off-white', color);
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Close modal on outside click
+        document.getElementById('artistModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Prevent body scroll when modal is open
+        document.getElementById('artistModal').addEventListener('wheel', function(e) {
+            e.stopPropagation();
+        });
+    </script>
+</body>
+</html>
